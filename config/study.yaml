@@ -1,0 +1,16 @@
+# Research-grade study config (v2).
+name: study
+base_payload: "' OR 1=1 -- "
+reward_mode: shaped       # v2 uses the reward that actually works (proven in v1)
+max_steps: 8
+paranoia: 2
+max_payload_len: 2000
+algo: PPO
+
+# RL training
+total_timesteps: 120000
+n_envs: 8
+
+# benchmark (fair comparison)
+budget_per_trial: 60      # filter queries each method gets per campaign
+trials: 300

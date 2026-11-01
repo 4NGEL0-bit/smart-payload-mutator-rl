@@ -1,0 +1,17 @@
+# ── Smart API Payload Mutator — pinned deps (Python 3.12) ──
+# RL core — proven stable stack, pre-Gymnasium-1.0 to avoid migration breakage
+gymnasium==0.29.1
+stable-baselines3==2.3.2
+torch==2.3.1            # PyPI default on Windows = CPU build (what we want)
+numpy==1.26.4          # <2.0 for max compat with gymnasium 0.29 / torch 2.3
+
+# env / live-target adapter
+requests==2.32.3
+
+# config + io
+pyyaml==6.0.2
+
+# eval / reporting
+pandas==2.2.2
+matplotlib==3.9.2
+tensorboard==2.17.1

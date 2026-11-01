@@ -1,0 +1,9 @@
+filter,method,bypass_rate,mean_queries_to_bypass,mean_distinct_bypasses
+static,random,0.92,17.46,
+static,rl,1.0,3.05,
+static,genetic,0.86,10.51,
+static,mcts,0.9633,15.05,
+adaptive,random,0.92,17.46,1.24
+adaptive,rl,0.3267,26.65,0.33
+adaptive,genetic,0.86,10.51,1.31
+adaptive,mcts,0.9633,15.05,1.36

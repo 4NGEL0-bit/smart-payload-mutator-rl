@@ -1,0 +1,83 @@
+{
+  "budget_per_trial": 60,
+  "trials": 300,
+  "paranoia": 2,
+  "results": {
+    "static": {
+      "random": {
+        "filter": "static",
+        "mode": "first",
+        "trials": 300,
+        "budget_per_trial": 60,
+        "bypass_rate": 0.92,
+        "mean_queries_to_bypass": 17.46
+      },
+      "rl": {
+        "filter": "static",
+        "mode": "first",
+        "trials": 300,
+        "budget_per_trial": 60,
+        "bypass_rate": 1.0,
+        "mean_queries_to_bypass": 3.05
+      },
+      "genetic": {
+        "filter": "static",
+        "mode": "first",
+        "trials": 300,
+        "budget_per_trial": 60,
+        "bypass_rate": 0.86,
+        "mean_queries_to_bypass": 10.51
+      },
+      "mcts": {
+        "filter": "static",
+        "mode": "first",
+        "trials": 300,
+        "budget_per_trial": 60,
+        "bypass_rate": 0.9633,
+        "mean_queries_to_bypass": 15.05
+      }
+    },
+    "adaptive": {
+      "random": {
+        "filter": "adaptive",
+        "mode": "campaign",
+        "trials": 300,
+        "budget_per_trial": 60,
+        "bypass_rate": 0.92,
+        "mean_queries_to_bypass": 17.46,
+        "mean_distinct_bypasses": 1.24,
+        "max_distinct_bypasses": 3
+      },
+      "rl": {
+        "filter": "adaptive",
+        "mode": "campaign",
+        "trials": 300,
+        "budget_per_trial": 60,
+        "bypass_rate": 0.3267,
+        "mean_queries_to_bypass": 26.65,
+        "mean_distinct_bypasses": 0.33,
+        "max_distinct_bypasses": 1
+      },
+      "genetic": {
+        "filter": "adaptive",
+        "mode": "campaign",
+        "trials": 300,
+        "budget_per_trial": 60,
+        "bypass_rate": 0.86,
+        "mean_queries_to_bypass": 10.51,
+        "mean_distinct_bypasses": 1.31,
+        "max_distinct_bypasses": 4
+      },
+      "mcts": {
+        "filter": "adaptive",
+        "mode": "campaign",
+        "trials": 300,
+        "budget_per_trial": 60,
+        "bypass_rate": 0.9633,
+        "mean_queries_to_bypass": 15.05,
+        "mean_distinct_bypasses": 1.36,
+        "max_distinct_bypasses": 4
+      }
+    }
+  }
+}
