@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-api-payload-mutator"
+version = "0.1.0"
+description = "RL-driven WAF/regex bypass fuzzer (Gymnasium + SB3). V1 / optimized."
+requires-python = ">=3.11,<3.13"
+dependencies = []  # runtime deps pinned in requirements.txt
+
+[tool.setuptools.packages.find]
+include = ["apifuzzer*"]

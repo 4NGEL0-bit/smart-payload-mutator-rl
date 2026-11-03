@@ -1,0 +1,9 @@
+# V1 / optimized arm — shaped reward, the version we defend.
+name: optimized
+base_payload: "' OR 1=1 -- "
+reward_mode: shaped
+max_steps: 8
+paranoia: 2          # same target difficulty as the cahier arm -> fair compare
+max_payload_len: 2000
+algo: PPO
+total_timesteps: 200000

@@ -1,0 +1,12 @@
+# Cahier-faithful arm — 3-tier reward exactly as the spec defines it.
+# Identical target/paranoia to the optimized arm, so the Phase-5 comparison
+# isolates the ONE variable that matters: reward design (+ obs). This arm is
+# the scientific control that proves shaping/chains earn their keep.
+name: cahier
+base_payload: "' OR 1=1 -- "
+reward_mode: cahier
+max_steps: 8
+paranoia: 2
+max_payload_len: 2000
+algo: PPO
+total_timesteps: 200000

@@ -1,0 +1,31 @@
+# Live targets — for the VALIDATION burst only, NOT training.
+# Training runs against the in-process mock filter (fast). After a policy is
+# trained, validate that its learned bypasses transfer to a real WAF.
+#
+#   docker compose -f targets/docker-compose.yml up -d
+#   # then: python -m eval.validate --target http://localhost:8080  (live arm)
+services:
+  # DVWA — security level is itself a filter gradient (low->impossible).
+  dvwa:
+    image: vulnerables/web-dvwa
+    ports: ["8081:80"]
+    restart: unless-stopped
+
+  # Juice Shop — modern vulnerable app (no WAF of its own).
+  juiceshop:
+    image: bkimminich/juice-shop
+    ports: ["3000:3000"]
+    restart: unless-stopped
+
+  # ModSecurity + OWASP CRS reverse proxy IN FRONT of juice-shop.
+  # This is the real WAF our learned chains must defeat. PARANOIA 1..4
+  # mirrors the mock's paranoia dial — train on mock PL2, validate here.
+  modsec:
+    image: owasp/modsecurity-crs:nginx
+    environment:
+      - BACKEND=http://juiceshop:3000
+      - PARANOIA=1
+      - MODSEC_RULE_ENGINE=On
+    ports: ["8080:8080"]
+    depends_on: [juiceshop]
+    restart: unless-stopped
